@@ -1,0 +1,27 @@
+{
+  "samplesDir": "~/.oktanaut/samples",
+  "dbPath": "~/.oktanaut/oktanaut.db",
+  "logPath": "~/.oktanaut/oktanaut.log",
+  "openApiSpecs": [
+    "https://raw.githubusercontent.com/okta/okta-management-openapi-spec/master/dist/current/management-minimal.yaml",
+    "https://raw.githubusercontent.com/okta/okta-management-openapi-spec/master/dist/current/idp-minimal.yaml",
+    "https://raw.githubusercontent.com/okta/okta-management-openapi-spec/master/dist/current/oauth-minimal.yaml"
+  ],
+  "allowedFetchDomains": ["*.okta.com", "github.com/okta/*"],
+  "clientProfile": "claude",
+  "outputMode": "pretty",
+  "llmBaseUrl": "https://api.anthropic.com",
+  "enforcerMode": "block",
+  "analyticsEnabled": true,
+  "dataManager": {
+    "refreshThresholds": {
+      "sdkRepos": 86400000,
+      "openapi": 604800000,
+      "webCrawl": 604800000,
+      "summaries": 3600000
+    },
+    "autoRepairOnStartup": true,
+    "backgroundRefreshEnabled": true,
+    "healthLogRetention": 500
+  }
+}

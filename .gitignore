@@ -1,0 +1,32 @@
+node_modules/
+.env
+*.db
+*.log
+bun.lockb
+.worktrees/
+.claude/worktrees/
+.DS_Store
+coverage/
+dist/
+context.md
+docs/local/
+data/forum/
+experiments/
+
+# gstack — security reports, analytics, contributor logs stay local
+.gstack/
+
+# Process artifacts — commit the product, not the process
+AUDIT-REPORT*.md
+REVIEW_REPORT*.md
+CHANGELOG.md
+chalk-preview.ts
+
+# Claude Code — ignore local settings, keep shared config
+.claude/*
+!.claude/rules/
+!.claude/skills/
+!.claude/CLAUDE.md
+
+# Eval artifacts
+tests/deepeval/oktanaut-eval-report.json

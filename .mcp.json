@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "oktanaut": {
+      "command": "bun",
+      "args": ["src/server-claude.ts"]
+    }
+  }
+}

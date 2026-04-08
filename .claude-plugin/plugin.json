@@ -1,0 +1,12 @@
+{
+  "name": "oktanaut",
+  "version": "0.8.0",
+  "description": "Okta knowledge graph MCP - grounded answers for SDK, API, Terraform, and platform questions",
+  "author": {
+    "name": "Ranga Prakash"
+  },
+  "repository": "https://github.com/rangaprakash-okta/oktanaut",
+  "license": "MIT",
+  "keywords": ["okta", "sdk", "terraform", "identity", "mcp"],
+  "mcpServers": "./.mcp.json"
+}

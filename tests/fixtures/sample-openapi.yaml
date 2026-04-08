@@ -1,0 +1,15 @@
+openapi: '3.0.0'
+info:
+  title: Test API
+  version: '2024.01'
+paths:
+  /api/v1/apps:
+    get:
+      operationId: listApps
+      summary: List Applications
+      tags: [Application]
+  /api/v1/apps/{appId}:
+    put:
+      operationId: updateApp
+      summary: Update Application
+      tags: [Application]

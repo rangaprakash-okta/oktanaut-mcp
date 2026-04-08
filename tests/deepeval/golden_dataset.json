@@ -1,0 +1,402 @@
+[
+  {
+    "id": "sdk-search-001",
+    "category": "sdk_search",
+    "input": "okta-auth-js tokenManager refresh",
+    "expected_tool": "search",
+    "expected_output_contains": ["tokenManager", "refresh"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-002",
+    "category": "sdk_search",
+    "input": "okta-sdk-golang ListUsers pagination",
+    "expected_tool": "search",
+    "expected_output_contains": ["ListUsers", "golang"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-003",
+    "category": "sdk_search",
+    "input": "okta-sdk-java createUser example",
+    "expected_tool": "search",
+    "expected_output_contains": ["createUser", "java"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-004",
+    "category": "sdk_search",
+    "input": "okta-sdk-nodejs getApplication by id",
+    "expected_tool": "search",
+    "expected_output_contains": ["getApplication"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-005",
+    "category": "sdk_search",
+    "input": "okta-sdk-python list groups",
+    "expected_tool": "search",
+    "expected_output_contains": ["list", "group"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-006",
+    "category": "sdk_search",
+    "input": "okta-auth-js PKCE authorization code flow",
+    "expected_tool": "search",
+    "expected_output_contains": ["PKCE", "authorization"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-007",
+    "category": "sdk_search",
+    "input": "okta-sdk-dotnet deactivate user",
+    "expected_tool": "search",
+    "expected_output_contains": ["deactivate"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-008",
+    "category": "sdk_search",
+    "input": "okta-react SecureRoute component",
+    "expected_tool": "search",
+    "expected_output_contains": ["SecureRoute"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-009",
+    "category": "sdk_search",
+    "input": "okta-vue OktaAuth plugin setup",
+    "expected_tool": "search",
+    "expected_output_contains": ["OktaAuth"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "sdk-search-010",
+    "category": "sdk_search",
+    "input": "okta-spring-boot oauth2 resource server",
+    "expected_tool": "search",
+    "expected_output_contains": ["spring", "oauth2"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-001",
+    "category": "terraform_parity",
+    "input": "Does okta_app_oauth support refresh_token_rotation?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["refresh_token_rotation", "okta_app_oauth"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-002",
+    "category": "terraform_parity",
+    "input": "Does okta_app_saml support inline_hook_id?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["inline_hook_id"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-003",
+    "category": "terraform_parity",
+    "input": "okta_group_rule Terraform parity with API",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["group_rule"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-004",
+    "category": "terraform_parity",
+    "input": "Does okta_policy_rule_signon support network_connection?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["network_connection"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-005",
+    "category": "terraform_parity",
+    "input": "Is okta_app_bookmark Terraform resource up to date?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["okta_app_bookmark"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-006",
+    "category": "terraform_parity",
+    "input": "Does okta_auth_server support audiences field?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["audiences"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-007",
+    "category": "terraform_parity",
+    "input": "okta_user_schema_property custom attribute Terraform",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["user_schema_property"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-008",
+    "category": "terraform_parity",
+    "input": "Does Terraform okta_app_oauth support token_endpoint_auth_method?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["token_endpoint_auth_method"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-009",
+    "category": "terraform_parity",
+    "input": "okta_policy_password Terraform resource fields",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["password"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "tf-parity-010",
+    "category": "terraform_parity",
+    "input": "Does okta_network_zone support dynamic type?",
+    "expected_tool": "check_parity",
+    "expected_output_contains": ["network_zone"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-001",
+    "category": "breaking_changes",
+    "input": "What broke in okta-sdk-java v9?",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["breaking", "java"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-002",
+    "category": "breaking_changes",
+    "input": "okta-sdk-golang v5 migration guide",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["golang", "migration"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-003",
+    "category": "breaking_changes",
+    "input": "okta-auth-js v7 breaking changes",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["auth-js"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-004",
+    "category": "breaking_changes",
+    "input": "terraform-provider-okta v4 breaking changes",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["terraform"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-005",
+    "category": "breaking_changes",
+    "input": "okta-sdk-dotnet v10 migration",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["dotnet"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-006",
+    "category": "breaking_changes",
+    "input": "okta-sdk-nodejs v8 what changed",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["nodejs"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-007",
+    "category": "breaking_changes",
+    "input": "okta-sdk-python v3 deprecations",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["python"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-008",
+    "category": "breaking_changes",
+    "input": "okta-react v6 to v7 upgrade guide",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["react"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-009",
+    "category": "breaking_changes",
+    "input": "okta-signin-widget v7 breaking changes",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["widget"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "breaking-010",
+    "category": "breaking_changes",
+    "input": "okta-spring-boot v3 migration",
+    "expected_tool": "get_breaking_changes",
+    "expected_output_contains": ["spring"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-001",
+    "category": "platform_compat",
+    "input": "Does WebAuthn work on Classic Engine?",
+    "expected_tool": "search",
+    "expected_output_contains": ["OIE"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-002",
+    "category": "platform_compat",
+    "input": "Can I use Interaction Code flow on Classic Engine?",
+    "expected_tool": "search",
+    "expected_output_contains": ["Interaction Code", "Identity Engine"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-003",
+    "category": "platform_compat",
+    "input": "Does okta-auth-js support React Native?",
+    "expected_tool": "search",
+    "expected_output_contains": ["react-native"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-004",
+    "category": "platform_compat",
+    "input": "Is Device Trust supported on Android?",
+    "expected_tool": "search",
+    "expected_output_contains": ["Android", "device"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-005",
+    "category": "platform_compat",
+    "input": "Does okta-sdk-golang work with Go 1.21?",
+    "expected_tool": "search",
+    "expected_output_contains": ["golang"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-006",
+    "category": "platform_compat",
+    "input": "Can okta-auth-js be used server-side in Node.js?",
+    "expected_tool": "search",
+    "expected_output_contains": ["node", "server"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-007",
+    "category": "platform_compat",
+    "input": "Does the Okta API support OAuth DPoP?",
+    "expected_tool": "search",
+    "expected_output_contains": ["DPoP"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-008",
+    "category": "platform_compat",
+    "input": "Is SAML IdP supported on OIE?",
+    "expected_tool": "search",
+    "expected_output_contains": ["SAML", "Identity Engine"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-009",
+    "category": "platform_compat",
+    "input": "Does okta-mobile-swift support iOS 16?",
+    "expected_tool": "search",
+    "expected_output_contains": ["swift", "iOS"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "platform-010",
+    "category": "platform_compat",
+    "input": "Can I use SCIM provisioning on Classic Engine?",
+    "expected_tool": "search",
+    "expected_output_contains": ["SCIM"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-001",
+    "category": "deprecated_repos",
+    "input": "Is okta-oidc-ios still maintained?",
+    "expected_tool": "search",
+    "expected_output_contains": ["deprecated", "okta-mobile-swift"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-002",
+    "category": "deprecated_repos",
+    "input": "Is okta-oidc-android still maintained?",
+    "expected_tool": "search",
+    "expected_output_contains": ["deprecated", "okta-mobile-kotlin"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-003",
+    "category": "deprecated_repos",
+    "input": "Is okta-oidc-js still maintained?",
+    "expected_tool": "search",
+    "expected_output_contains": ["deprecated"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-004",
+    "category": "deprecated_repos",
+    "input": "Should I use okta-auth-java or okta-idx-java?",
+    "expected_tool": "search",
+    "expected_output_contains": ["auth-java", "idx-java"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-005",
+    "category": "deprecated_repos",
+    "input": "Is samples-js-angular-1 still maintained?",
+    "expected_tool": "search",
+    "expected_output_contains": ["angular"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-006",
+    "category": "deprecated_repos",
+    "input": "Is okta-sdk-appauth-android deprecated?",
+    "expected_tool": "search",
+    "expected_output_contains": ["android"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-007",
+    "category": "deprecated_repos",
+    "input": "What replaced okta-oidc-middleware?",
+    "expected_tool": "search",
+    "expected_output_contains": ["middleware"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-008",
+    "category": "deprecated_repos",
+    "input": "Is samples-xamarin still supported?",
+    "expected_tool": "search",
+    "expected_output_contains": ["xamarin"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-009",
+    "category": "deprecated_repos",
+    "input": "Is okta-client-javascript deprecated?",
+    "expected_tool": "search",
+    "expected_output_contains": ["client-javascript"],
+    "expected_verdict": "CONFIRMED"
+  },
+  {
+    "id": "deprecated-010",
+    "category": "deprecated_repos",
+    "input": "What is the replacement for okta-idx-swift?",
+    "expected_tool": "search",
+    "expected_output_contains": ["idx-swift"],
+    "expected_verdict": "CONFIRMED"
+  }
+]

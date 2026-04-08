@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Oktanaut pre-commit hook — enforces merge hygiene rules.
+# Install: ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+set -uo pipefail
+
+FAILURES=0
+fail() { echo "PRE-COMMIT FAIL: $1"; FAILURES=$((FAILURES + 1)); }
+
+# ── Rule 1: Commit the product, not the process ────────────────────────────
+# Block process artifacts, security reviews, debug tools, author-revealing docs
+BLOCKED_PATTERNS=(
+  "REVIEW_REPORT"
+  "AUDIT-REPORT"
+  "CHANGELOG.md"
+  "chalk-preview.ts"
+  "threat-model"
+  "docs/security/"
+  "docs/local/"
+)
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null)
+for pattern in "${BLOCKED_PATTERNS[@]}"; do
+  MATCHES=$(echo "$STAGED_FILES" | grep -i "$pattern" || true)
+  if [ -n "$MATCHES" ]; then
+    fail "Blocked file staged: $MATCHES (violates 'commit the product' rule)"
+  fi
+done
+
+# ── Rule 2: No console.log in server paths ─────────────────────────────────
+EXEMPT_CONSOLE_LOG="cli.ts|setup.ts|status.ts|ui.ts|analytics.ts"
+STAGED_TS=$(echo "$STAGED_FILES" | grep '\.ts$' || true)
+if [ -n "$STAGED_TS" ]; then
+  CONSOLE_HITS=""
+  for f in $STAGED_TS; do
+    if [ -f "$f" ]; then
+      # Skip exempt files (CLI, setup, status, etc.) — check filename, not content
+      if echo "$f" | grep -qE "$EXEMPT_CONSOLE_LOG"; then continue; fi
+      HITS=$(git diff --cached -- "$f" | grep '^+' | grep -v '^+++' | grep 'console\.log' || true)
+      if [ -n "$HITS" ]; then
+        CONSOLE_HITS="$CONSOLE_HITS\n$f: $HITS"
+      fi
+    fi
+  done
+  if [ -n "$CONSOLE_HITS" ]; then
+    fail "console.log added in server paths (stdout = MCP protocol)"
+    echo -e "$CONSOLE_HITS" | head -5
+  fi
+fi
+
+# ── Rule 3: No gitignored files being re-tracked ───────────────────────────
+for f in $STAGED_FILES; do
+  if git check-ignore -q "$f" 2>/dev/null; then
+    fail "Staged file '$f' matches .gitignore — untrack with: git rm --cached '$f'"
+  fi
+done
+
+# ── Rule 4: No inline errorMessage pattern ──────────────────────────────────
+if [ -n "$STAGED_TS" ]; then
+  for f in $STAGED_TS; do
+    if [ -f "$f" ] && echo "$f" | grep -qv 'config.ts'; then
+      INLINE=$(git diff --cached -- "$f" | grep '^+' | grep -v '^+++' | grep 'err instanceof Error ? err\.message : String(err)' || true)
+      if [ -n "$INLINE" ]; then
+        fail "Inline error extraction in $f — use errorMessage() from config.ts"
+      fi
+    fi
+  done
+fi
+
+echo ""
+if [ "$FAILURES" -gt 0 ]; then
+  echo "Pre-commit: $FAILURES rule(s) violated. Fix before committing."
+  exit 1
+else
+  echo "Pre-commit: all checks passed."
+  exit 0
+fi
